@@ -1,14 +1,14 @@
 import { useState, useEffect, Suspense, lazy } from "react";
-import { configurarDeclaracion } from "tax-cl";
 import Emoji from "./Emoji";
 import Loading from "./Loading";
 import { DEFAULT_USD_VALUE, DEFAULT_USD_YEAR, fetchUsdValue } from "../core/api";
-import { getDefaultYear } from "../core/calculator";
+import { configureInitialYear } from "../core/years";
 
 const Result = lazy(() => import("./Result"));
 
 function App() {
-  const [year, setYear] = useState(() => getDefaultYear());
+  // Como inicializador corre antes de renderizar Result, que calcula con la configuración de tax-cl
+  useState(configureInitialYear);
   const [income, setIncome] = useState(4000);
   const [showResults, setShowResults] = useState(false);
   const [usd, setUsd] = useState(
@@ -22,21 +22,12 @@ function App() {
   useEffect(() => {
     const queryParams = new URLSearchParams(window.location.search);
     const incomeParam = parseInt(queryParams.get("income"));
-    const yearParam = parseInt(queryParams.get("year"));
 
     if (incomeParam) {
       setIncome(incomeParam);
       setShowResults(true);
     }
-
-    if (yearParam) {
-      setYear(yearParam);
-    }
   }, []);
-
-  useEffect(() => {
-    configurarDeclaracion(year);
-  }, [year]);
 
   useEffect(() => {
     fetchUsdValue().then(setUsd);

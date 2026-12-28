@@ -88,7 +88,7 @@ export default function Details({ takeHome, takeHomePartial }) {
         <p>
           En la declaración anual de renta (año {operacionRenta}) tienes que pagar las cotizaciones 
           obligatorias de SALUD y JUBILACIÓN, cuyos montos dependen de cuánto ganas.
-          Puedes ver el detalle <a href={`https://impuestos.netlify.app/?income=${sueldoMensual}`} target="_blank" rel="noreferrer">aquí</a>
+          Puedes ver el detalle <a href={`https://impuestos.netlify.app/?income=${sueldoMensual}&year=${operacionRenta}`} target="_blank" rel="noreferrer">aquí</a>
         </p>
         <h3>Ahora si... el cálculo</h3>
         <p>
