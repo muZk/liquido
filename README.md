@@ -35,6 +35,8 @@ Es decir, hay muchas cosas que afectan en tu sueldo líquido real. Esta calculad
 
 `RETENCION` y `DEUDA_SII` dependen del año. Si quieres saber cómo se calcula, te sugiero ver [este repositorio](https://github.com/muZk/impuestos) y [esta app](https://impuestos.netlify.app/). De hecho, "Liquido" utiliza la librería [tax-cl](https://github.com/muZk/tax-cl) para el cálculo.
 
+Puedes elegir el año de la operación renta en la URL con `?year=`, de 2020 a 2027 (por ejemplo, `?income=4000&year=2026`). Sin año, o con uno no soportado, se usa el del próximo año o el último disponible. Al agregar un año a tax-cl hay que subir `MAX_YEAR` en `src/core/years.js`.
+
 ## FAQ
 
 ### **_"¿Por qué recibir por banco si los bancos valen 💩?"_**

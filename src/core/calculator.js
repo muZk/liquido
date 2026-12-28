@@ -1,15 +1,4 @@
-import { calcular, obtenerConfiguracion, configurarDeclaracion } from "tax-cl";
-
-configurarDeclaracion(getDefaultYear());
-
-export function getDefaultYear() {
-  // Digamos que te importa la operación renta del próximo año
-  return new Date().getFullYear() + 1
-}
-
-export function setYear(year) {
-  configurarDeclaracion(year || getDefaultYear());
-}
+import { calcular, obtenerConfiguracion } from "tax-cl";
 
 export function getTakeHomeSalary(usdMonthlyIncome, usdToClp) {
   const { RETENCION, COBERTURA_PARCIAL } = obtenerConfiguracion();
