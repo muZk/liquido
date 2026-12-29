@@ -7,8 +7,8 @@ const apiKeySbif = process.env.REACT_APP_SBIF_API_KEY;
 
 // Dólar observado del Banco Central. Ambas responden con el mismo formato, si una se cae probamos la otra.
 const indicadoresApis = [
-  'https://mindicador.cl/api/dolar',
   'https://findic.cl/api/dolar',
+  'https://mindicador.cl/api/dolar',
 ];
 
 const secondaryApi = {
